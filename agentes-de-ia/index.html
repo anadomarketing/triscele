@@ -725,12 +725,8 @@ html{scroll-behavior:auto}
 <p>Projeto definido pelo volume de conversas, pelas integrações e pelo que o agente fará. O valor é apresentado no diagnóstico, antes de qualquer contratação.</p>
 </div>
 </div>
-<form class="reveal form-card" id="form-contato" action="https://formsubmit.co/anadavillamarketing@gmail.com" method="post" novalidate>
+<form class="reveal form-card" id="form-contato" action="#contato" method="post" novalidate>
 <h3>Quero um agente de IA</h3>
-<input type="hidden" name="_subject" value="Novo contato pelo site Tríscele — Agentes de IA">
-<input type="hidden" name="_template" value="table">
-<input type="hidden" name="_captcha" value="false">
-<input type="hidden" name="_next" value="https://triscelemarketing.com.br/agentes-de-ia/#contato">
 <input type="hidden" name="pagina_origem" value="/agentes-de-ia/">
 <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
 <div class="form-row">
@@ -776,7 +772,7 @@ html{scroll-behavior:auto}
 <option value="WhatsApp">WhatsApp</option><option value="Instagram">Instagram</option><option value="Site / formulário">Site / formulário</option><option value="Telefone">Telefone</option><option value="Vários canais">Vários canais</option>
 </select>
 </div>
-<div class="recaptcha-slot"><div class="g-recaptcha" data-sitekey="6Ld406oqAAAAAPf8N5yw75R0ccs6UJ-HCtPL_ANZ"></div></div>
+<div class="recaptcha-slot"><div id="rx-ts"></div></div>
 <div class="form-msg ok" id="mensagem-sucesso" role="status" hidden><strong>Recebemos seus dados!</strong> Vamos entrar em contato em breve.</div>
 <div class="form-msg err" id="mensagem-erro" role="alert" hidden><strong>Erro!</strong> <span>Ocorreu um problema ao enviar o formulário. Tente novamente.</span></div>
 <button class="btn btn-primary" type="submit">Quero meu diagnóstico</button>
@@ -872,22 +868,46 @@ els.forEach(function(el){io.observe(el)});
 var form=d.getElementById('form-contato');
 if(form){
 var okEl=d.getElementById('mensagem-sucesso'),erEl=d.getElementById('mensagem-erro');
-var rcLoaded=false;
-function loadRc(){if(rcLoaded)return;rcLoaded=true;var s=d.createElement('script');s.src='https://www.google.com/recaptcha/api.js';s.async=true;s.defer=true;d.head.appendChild(s)}
-form.addEventListener('focusin',loadRc,{once:true});
-form.addEventListener('touchstart',loadRc,{once:true,passive:true});
-form.addEventListener('submit',function(ev){
-ev.preventDefault();
-okEl.hidden=true;erEl.hidden=true;
-if(!form.checkValidity()){form.reportValidity();return}
-if(w.grecaptcha&&w.grecaptcha.getResponse&&!w.grecaptcha.getResponse()){erEl.querySelector('span').textContent='Confirme que você não é um robô para enviar.';erEl.hidden=false;return}
-var btn=form.querySelector('button[type=submit]'),txt=btn.textContent;btn.disabled=true;btn.textContent='Enviando...';
-var fd=new FormData(form);
-fetch('https://formsubmit.co/ajax/anadavillamarketing@gmail.com',{method:'POST',body:fd,headers:{'Accept':'application/json'}})
-.then(function(r){if(!r.ok)throw new Error('http');return r.json()})
-.then(function(){okEl.hidden=false;form.reset();if(w.grecaptcha&&w.grecaptcha.reset)w.grecaptcha.reset();w.dataLayer.push({event:'generate_lead',pagina:location.pathname})})
-.catch(function(){erEl.querySelector('span').textContent='Ocorreu um problema ao enviar o formulário. Tente novamente.';erEl.hidden=false})
-.finally(function(){btn.disabled=false;btn.textContent=txt});
+var ok=okEl,err=erEl;
+var HS="https://raiox-leads.anadavillamarketing.workers.dev/",TSK="0x4AAAAAAGY82RRl0b4uq8TR",tsId=null,tsLoaded=false;
+function loadTs(){if(tsLoaded)return;tsLoaded=true;var s=document.createElement('script');s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';s.async=true;s.defer=true;s.onload=function(){try{tsId=turnstile.render('#rx-ts',{sitekey:TSK,language:'pt-br',theme:'light'})}catch(x){}};document.head.appendChild(s)}
+form.addEventListener('focusin',loadTs,{once:true});form.addEventListener('pointerenter',loadTs,{once:true});form.addEventListener('touchstart',loadTs,{once:true,passive:true});
+function showError(msg){ ok.hidden=true; err.hidden=false; err.querySelector('span').textContent=msg; }
+function q(n){var el=form.querySelector('[name="'+n+'"]');return el?String(el.value||'').trim():'';}
+function leadPayload(tk){
+  var nm=q('name').replace(/\s+/g,' ').split(' '),skip={name:1,phone:1,email:1,_honey:1,_subject:1,_template:1,_captcha:1,_next:1,_replyto:1,pagina_origem:1,'cf-turnstile-response':1,'g-recaptcha-response':1};
+  var lines=['Contato pelo site - página: '+location.pathname+' ('+document.title+')'];
+  [].forEach.call(form.querySelectorAll('input,select,textarea'),function(el){
+    if(!el.name||skip[el.name]||el.type==='hidden'||el.type==='submit')return;
+    var v=String(el.value||'').trim();if(!v)return;
+    var lb=el.id&&form.querySelector('label[for="'+el.id+'"]');
+    lines.push((lb?lb.textContent.trim():el.name)+': '+v);
+  });
+  var d=q('phone').replace(/\D/g,'');if(d.length<=11)d='55'+d;
+  var fl=[{name:'firstname',value:nm[0]||''},{name:'lastname',value:nm.slice(1).join(' ')},{name:'email',value:q('email').toLowerCase()},{name:'phone',value:'+'+d},{name:'message',value:lines.join('\n')}];
+  var ctx={pageUri:location.href,pageName:document.title},m=document.cookie.match(/(?:^|; )hubspotutk=([^;]+)/);if(m)ctx.hutk=m[1];
+  return {token:tk,fields:fl,context:ctx};
+}
+form.addEventListener('submit', function(e){
+  e.preventDefault(); ok.hidden=true; err.hidden=true;
+  if(!form.checkValidity()){ form.reportValidity(); return; }
+  if(q('_honey')) return;
+  var tkEl=form.querySelector('[name="cf-turnstile-response"]'),tk=tkEl?tkEl.value:'';
+  if(!tk){ loadTs(); showError('Aguarde a verificação de segurança (alguns segundos) e envie novamente.'); return; }
+  var btn=form.querySelector('button[type="submit"]'),txt=btn.textContent; btn.disabled=true; btn.textContent='Enviando...';
+  fetch(HS,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(leadPayload(tk))})
+    .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); })
+    .then(function(){
+      err.hidden=true; ok.hidden=false;
+      try { form.reset(); } catch(x){}
+      try { if(window.turnstile) turnstile.reset(tsId); } catch(x){}
+      try { (window.dataLayer=window.dataLayer||[]).push({event:'generate_lead', form_id:'form-contato', pagina:location.pathname}); } catch(x){}
+    }, function(error){ throw error; })
+    .catch(function(error){
+      try { if(window.turnstile) turnstile.reset(tsId); } catch(x){}
+      showError('Não conseguimos enviar agora. Tente novamente em instantes ou fale pelo WhatsApp.');
+    })
+    .finally(function(){ btn.disabled=false; btn.textContent=txt; });
 });
 }
 })();
