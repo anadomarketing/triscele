@@ -923,12 +923,8 @@
           
         </div>
 
-        <form class="reveal form-card" id="form-contato" action="https://formsubmit.co/anadavillamarketing@gmail.com" method="post" novalidate>
+        <form class="reveal form-card" id="form-contato" action="#contato" method="post" novalidate>
           <h3>Quero mais matrículas</h3>
-          <input type="hidden" name="_subject" value="Novo contato pelo site Tríscele — Educação">
-          <input type="hidden" name="_template" value="table">
-          <input type="hidden" name="_captcha" value="false">
-          <input type="hidden" name="_next" value="https://triscelemarketing.com.br/marketing-educacao/#contato">
           <input type="hidden" name="pagina_origem" value="/marketing-educacao/">
           <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
           <div class="form-row">
@@ -982,7 +978,7 @@
             </select>
           </div>
           
-          <div class="recaptcha-slot"><div class="g-recaptcha" data-sitekey="6Ld406oqAAAAAPf8N5yw75R0ccs6UJ-HCtPL_ANZ"></div></div>
+          <div class="recaptcha-slot"><div id="rx-ts"></div></div>
           <div class="form-msg ok" id="mensagem-sucesso" role="status" hidden><strong>Recebemos seus dados!</strong> Vamos entrar em contato em breve.</div>
           <div class="form-msg err" id="mensagem-erro" role="alert" hidden><strong>Erro!</strong> <span>Ocorreu um problema ao enviar o formulário. Tente novamente.</span></div>
           <button class="btn btn-primary" type="submit">Quero meu diagnóstico</button>
@@ -1086,47 +1082,47 @@
       a.addEventListener('click', function(){ window.dataLayer.push({event:'whatsapp_click', link_location:a.className}); });
     });
 
-    // reCAPTCHA carregado só quando o visitante interage com o formulário (melhora a velocidade)
-    var form=document.getElementById('form-contato');
-    var recaptchaLoaded=false;
-    function loadRecaptcha(){
-      if(recaptchaLoaded) return; recaptchaLoaded=true;
-      var s=document.createElement('script'); s.src='https://www.google.com/recaptcha/api.js?hl=pt-BR'; s.async=true; s.defer=true; document.head.appendChild(s);
-    }
-    form.addEventListener('focusin', loadRecaptcha, {once:true});
-    form.addEventListener('pointerenter', loadRecaptcha, {once:true});
-
-    var ok=document.getElementById('mensagem-sucesso'), err=document.getElementById('mensagem-erro');
+    // Turnstile carregado só quando o visitante interage com o formulário (melhora a velocidade)
+    var form=document.getElementById('form-contato'),ok=document.getElementById('mensagem-sucesso'),err=document.getElementById('mensagem-erro');
+    var HS="https://raiox-leads.anadavillamarketing.workers.dev/",TSK="0x4AAAAAAGY82RRl0b4uq8TR",tsId=null,tsLoaded=false;
+    function loadTs(){if(tsLoaded)return;tsLoaded=true;var s=document.createElement('script');s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';s.async=true;s.defer=true;s.onload=function(){try{tsId=turnstile.render('#rx-ts',{sitekey:TSK,language:'pt-br',theme:'light'})}catch(x){}};document.head.appendChild(s)}
+    form.addEventListener('focusin',loadTs,{once:true});form.addEventListener('pointerenter',loadTs,{once:true});form.addEventListener('touchstart',loadTs,{once:true,passive:true});
     function showError(msg){ ok.hidden=true; err.hidden=false; err.querySelector('span').textContent=msg; }
-
+    function q(n){var el=form.querySelector('[name="'+n+'"]');return el?String(el.value||'').trim():'';}
+    function leadPayload(tk){
+      var nm=q('name').replace(/\s+/g,' ').split(' '),skip={name:1,phone:1,email:1,_honey:1,_subject:1,_template:1,_captcha:1,_next:1,_replyto:1,pagina_origem:1,'cf-turnstile-response':1,'g-recaptcha-response':1};
+      var lines=['Contato pelo site - página: '+location.pathname+' ('+document.title+')'];
+      [].forEach.call(form.querySelectorAll('input,select,textarea'),function(el){
+        if(!el.name||skip[el.name]||el.type==='hidden'||el.type==='submit')return;
+        var v=String(el.value||'').trim();if(!v)return;
+        var lb=el.id&&form.querySelector('label[for="'+el.id+'"]');
+        lines.push((lb?lb.textContent.trim():el.name)+': '+v);
+      });
+      var d=q('phone').replace(/\D/g,'');if(d.length<=11)d='55'+d;
+      var fl=[{name:'firstname',value:nm[0]||''},{name:'lastname',value:nm.slice(1).join(' ')},{name:'email',value:q('email').toLowerCase()},{name:'phone',value:'+'+d},{name:'message',value:lines.join('\n')}];
+      var ctx={pageUri:location.href,pageName:document.title},m=document.cookie.match(/(?:^|; )hubspotutk=([^;]+)/);if(m)ctx.hutk=m[1];
+      return {token:tk,fields:fl,context:ctx};
+    }
     form.addEventListener('submit', function(e){
-      e.preventDefault();
+      e.preventDefault(); ok.hidden=true; err.hidden=true;
       if(!form.checkValidity()){ form.reportValidity(); return; }
-      var token=(window.grecaptcha && grecaptcha.getResponse) ? grecaptcha.getResponse() : '';
-      if(!token){ loadRecaptcha(); showError('Por favor, verifique o reCAPTCHA.'); return; }
-      var data=new FormData(form);
-      data.delete('g-recaptcha-response');
-      if(data.get('_honey')) return; // robô preencheu o campo oculto
-      if(!data.get('_replyto')) data.append('_replyto', data.get('email'));
-      var btn=form.querySelector('button[type="submit"]'); btn.disabled=true; btn.textContent='Enviando...';
-      data.delete('_next'); // no envio via JavaScript não pode haver redirecionamento (ele bloqueia a leitura da resposta)
-      var payload={}; data.forEach(function(v,k){ payload[k]=v; });
-      fetch(form.action.replace('formsubmit.co/','formsubmit.co/ajax/'), { method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body:JSON.stringify(payload) })
-        .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if(!r.ok || String(j.success)==='false'){ var e=new Error(j.message||('HTTP '+r.status)); e.fsMessage=j.message; throw e; } }); })
+      if(q('_honey')) return;
+      var tkEl=form.querySelector('[name="cf-turnstile-response"]'),tk=tkEl?tkEl.value:'';
+      if(!tk){ loadTs(); showError('Aguarde a verificação de segurança (alguns segundos) e envie novamente.'); return; }
+      var btn=form.querySelector('button[type="submit"]'),txt=btn.textContent; btn.disabled=true; btn.textContent='Enviando...';
+      fetch(HS,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(leadPayload(tk))})
+        .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); })
         .then(function(){
-          // envio confirmado: nada daqui para baixo pode transformar sucesso em erro
           err.hidden=true; ok.hidden=false;
-          try { form.reset(); } catch(e){}
-          try { if(window.grecaptcha && typeof grecaptcha.reset==='function') grecaptcha.reset(); } catch(e){}
-          try { window.dataLayer.push({event:'generate_lead', form_id:'form-contato'}); } catch(e){}
+          try { form.reset(); } catch(x){}
+          try { if(window.turnstile) turnstile.reset(tsId); } catch(x){}
+          try { (window.dataLayer=window.dataLayer||[]).push({event:'generate_lead', form_id:'form-contato', pagina:location.pathname}); } catch(x){}
         }, function(error){ throw error; })
         .catch(function(error){
-          console.error('Erro no envio:', error);
-          var m=error.fsMessage||'';
-          if(/activat/i.test(m)){ showError('Formulário aguardando ativação. Verifique o e-mail de ativação do FormSubmit.'); }
-          else { showError('Ocorreu um problema ao enviar o formulário. Tente novamente ou fale pelo WhatsApp.' + (m ? ' ('+m+')' : '')); }
+          try { if(window.turnstile) turnstile.reset(tsId); } catch(x){}
+          showError('Não conseguimos enviar agora. Tente novamente em instantes ou fale pelo WhatsApp.');
         })
-        .finally(function(){ btn.disabled=false; btn.textContent='Enviar'; });
+        .finally(function(){ btn.disabled=false; btn.textContent=txt; });
     });
   })();
   
