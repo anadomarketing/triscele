@@ -150,7 +150,7 @@ summary{cursor:pointer;font:600 16px var(--f-d);color:var(--ink);padding:18px 0;
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
 </style></head>
 <body>
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5ZWPN7QN" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript><script>document.documentElement.className="js"</script>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5ZWPN7QN" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript><script>document.documentElement.className="js"</script><script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <header class="header"><div class="bar"><a class="logo" href="/" aria-label="Tríscele Comunicação, página inicial"><img src="/assets/logo.png" alt="Tríscele Comunicação" width="300" height="102"></a><nav class="nav" aria-label="Menu principal"><a href="#servico">O Raio X</a><a href="#beneficios">Benefícios</a><a href="#faq">Dúvidas</a><a href="/">A Tríscele</a></nav><a class="btn btn-primary" href="#solicitar">Quero meu Raio X</a></div></header>
 <main>
 <section class="hero" aria-labelledby="titulo-principal"><div class="wrap grid">
@@ -240,6 +240,7 @@ summary{cursor:pointer;font:600 16px var(--f-d);color:var(--ink);padding:18px 0;
 <div class="f" id="box-alt" hidden><label for="f-alt">Link do perfil da empresa no Google <small>(opcional)</small></label><input id="f-alt" name="perfil_alternativo" type="text" placeholder="Link do perfil no Google Maps"></div>
 <label class="chk"><input type="checkbox" id="c-op" name="consent_operacional" required> <span>Autorizo o tratamento dos dados informados para realizar a análise solicitada e enviar meu diagnóstico pelo WhatsApp. Consulte nossa <a href="/politica-privacidade/" target="_blank" rel="noopener">Política de Privacidade</a>. <span aria-hidden="true">*</span></span></label><p class="err" id="e-op" role="alert"></p>
 <label class="chk"><input type="checkbox" id="c-com" name="consent_comercial"> <span>Tenho interesse em receber conteúdos e novidades sobre marketing digital e oportunidades para minha empresa. <small>(opcional)</small></span></label>
+<div class="cf-turnstile" id="rx-ts" data-sitekey="0x4AAAAAAGY82RRl0b4uq8TR" data-language="pt-br" data-theme="light"></div>
 <button class="btn btn-primary btn-block" id="rx-send" type="submit"><span class="t">Quero meu Raio X gratuito</span></button>
 <p class="micro">É gratuito, sem compromisso e você recebe o resultado pelo WhatsApp.</p>
 <p class="status" id="rx-status" role="status" aria-live="polite"></p>
@@ -273,23 +274,24 @@ if(!ok){var first=f.querySelector(".bad input, #c-op:invalid");(f.querySelector(
 return ok}
 var rid=null;
 f.addEventListener("submit",function(ev){ev.preventDefault();if(btn.disabled)return;if(f.elements.website_url_hp.value)return;if(!validate())return;
+var tk=(f.elements["cf-turnstile-response"]||{}).value||"";if(!tk){st.className="status no";st.textContent="Aguarde a verificação de segurança (alguns segundos) e envie novamente.";return}
 rid=rid||(window.crypto&&crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2));
 var v=f.elements,q=new URLSearchParams(location.search),now=new Date().toISOString();
 var body={request_id:rid,nome:v.nome.value.trim(),empresa:v.empresa.value.trim(),cidade:v.cidade.value.trim(),instagram:v.instagram.value.trim(),email:v.email.value.trim().toLowerCase(),whatsapp:"55"+v.whatsapp.value.replace(/\D/g,""),site:nosite.checked?"":normUrl(v.site.value),sem_site:nosite.checked,perfil_alternativo:v.perfil_alternativo.value.trim(),
 origem:{pagina:location.pathname,utm_source:q.get("utm_source")||"",utm_medium:q.get("utm_medium")||"",utm_campaign:q.get("utm_campaign")||"",referrer:document.referrer||""},
 consentimentos:{versao_texto:CONSENT_V,registrado_em:now,operacional:{finalidade:"realizar a análise solicitada e enviar o diagnóstico pelo WhatsApp",aceito:v.consent_operacional.checked},comercial:{finalidade:"receber conteúdos e novidades sobre marketing digital",aceito:v.consent_comercial.checked}}};
 btn.disabled=true;btn.querySelector(".t").textContent="Enviando…";st.className="status";st.textContent="";
-var HS="https://api.hsforms.com/submissions/v3/integration/submit/52387958/c81c2e24-f5e3-4923-8195-56d94f9e28b9";
+var HS="https://raiox-leads.anadavillamarketing.workers.dev/";
 function waOpen(){return new Promise(function(r){var L=["Olá! Quero meu Raio X Digital gratuito.","","Nome: "+body.nome,"Empresa: "+body.empresa,body.cidade?"Cidade: "+body.cidade:"",body.sem_site?"Site: a empresa não possui site":"Site: "+body.site,body.instagram?"Instagram: "+body.instagram:"",body.perfil_alternativo?"Perfil no Google: "+body.perfil_alternativo:"","E-mail: "+body.email,"WhatsApp: "+v.whatsapp.value,"","Autorizo o tratamento dos dados para realizar a análise e enviar o diagnóstico pelo WhatsApp ("+CONSENT_V+").",body.consentimentos.comercial.aceito?"Aceito receber conteúdos e novidades.":""].filter(function(x,i){return x!==""||i===1||i===9});window.open("https://wa.me/5562994141488?text="+encodeURIComponent(L.join("\n")),"_blank","noopener");setTimeout(r,500)})}
 function hsSend(){var pt=body.nome.split(/\s+/),o=body.origem,c=body.consentimentos;
 var msg=["Raio X Digital - solicitação pelo site","Pedido: "+body.request_id,body.sem_site?"Site: a empresa não possui site":"",body.instagram?"Instagram: "+body.instagram:"",body.perfil_alternativo?"Perfil no Google: "+body.perfil_alternativo:"","Origem: "+o.pagina+(o.utm_source?" | utm_source="+o.utm_source:"")+(o.utm_medium?" | utm_medium="+o.utm_medium:"")+(o.utm_campaign?" | utm_campaign="+o.utm_campaign:"")+(o.referrer?" | ref="+o.referrer:""),"Consentimento operacional (análise e envio pelo WhatsApp): "+(c.operacional.aceito?"SIM":"NÃO")+" em "+c.registrado_em+" ("+c.versao_texto+")","Consentimento comercial (conteúdos e novidades): "+(c.comercial.aceito?"SIM":"NÃO")].filter(Boolean).join("\n");
 var fl=[{name:"firstname",value:pt[0]},{name:"lastname",value:pt.slice(1).join(" ")},{name:"email",value:body.email},{name:"phone",value:"+"+body.whatsapp},{name:"company",value:body.empresa},{name:"message",value:msg}];
 if(body.cidade)fl.push({name:"city",value:body.cidade});if(!body.sem_site&&body.site)fl.push({name:"website",value:body.site});
 var ctx={pageUri:location.href,pageName:document.title},m=document.cookie.match(/(?:^|; )hubspotutk=([^;]+)/);if(m)ctx.hutk=m[1];
-return fetch(HS,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({fields:fl,context:ctx})}).then(function(r){if(!r.ok)throw 0})}
+return fetch(HS,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({token:tk,fields:fl,context:ctx})}).then(function(r){if(!r.ok)throw 0})}
 var p=hsSend().then(function(){return "hs"},function(){return waOpen().then(function(){return "wa"})});
 p.then(function(k){st.className="status ok";st.textContent=k==="hs"?"Recebemos sua solicitação! Nossa especialista vai analisar e enviar o seu Raio X pelo WhatsApp.":"Quase lá! Abrimos o WhatsApp com os dados do seu pedido. É só enviar a mensagem para concluir.";btn.querySelector(".t").textContent="Solicitação enviada";try{sessionStorage.removeItem(KEY)}catch(e){}})
-.catch(function(){st.className="status no";st.textContent="Não conseguimos enviar agora. Seus dados continuam aqui, é só tentar de novo.";btn.disabled=false;btn.querySelector(".t").textContent="Quero meu Raio X gratuito"})});
+.catch(function(){try{window.turnstile&&turnstile.reset()}catch(e){}st.className="status no";st.textContent="Não conseguimos enviar agora. Seus dados continuam aqui, é só tentar de novo.";btn.disabled=false;btn.querySelector(".t").textContent="Quero meu Raio X gratuito"})});
 })();
 
 (function(){var tabs=[].slice.call(document.querySelectorAll('.tabs [role=tab]')),arc=document.querySelector('.arc');
