@@ -613,15 +613,12 @@ html{scroll-behavior:auto}
 <p>Sem spam. Só marketing, IA e negócios, quando sair.</p>
 </div>
 <div class="news-wrap">
-<form class="news-form" id="form-contato" action="https://formsubmit.co/anadavillamarketing@gmail.com" method="post" novalidate>
-<input type="hidden" name="_subject" value="Novo inscrito no blog da Tríscele">
-<input type="hidden" name="_template" value="table">
-<input type="hidden" name="_captcha" value="false">
-<input type="hidden" name="_next" value="https://triscelemarketing.com.br/blog/#novidades">
+<form class="news-form" id="form-contato" action="#novidades" method="post" novalidate>
 <input type="hidden" name="pagina_origem" value="/blog/">
 <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
 <label for="email-blog" style="position:absolute;left:-9999px">Seu e-mail</label>
 <input type="email" id="email-blog" name="email" autocomplete="email" placeholder="Seu melhor e-mail" required>
+<div id="rx-ts" style="flex-basis:100%"></div>
 <button class="btn btn-primary" type="submit">Quero receber</button>
 <div class="form-msg ok" id="mensagem-sucesso" role="status" hidden><strong>Pronto!</strong> Você receberá os próximos artigos.</div>
 <div class="form-msg err" id="mensagem-erro" role="alert" hidden><strong>Erro!</strong> <span>Ocorreu um problema. Tente novamente.</span></div>
@@ -735,21 +732,24 @@ els.forEach(function(el){io.observe(el)});
 var form=d.getElementById('form-contato');
 if(form){
 var okEl=d.getElementById('mensagem-sucesso'),erEl=d.getElementById('mensagem-erro');
-var rcLoaded=false;
-function loadRc(){if(rcLoaded)return;rcLoaded=true;var s=d.createElement('script');s.src='https://www.google.com/recaptcha/api.js';s.async=true;s.defer=true;d.head.appendChild(s)}
-form.addEventListener('focusin',loadRc,{once:true});
-form.addEventListener('touchstart',loadRc,{once:true,passive:true});
+var ok=okEl,err=erEl,HS="https://raiox-leads.anadavillamarketing.workers.dev/",TSK="0x4AAAAAAGY82RRl0b4uq8TR",tsId=null,tsLoaded=false;
+function loadTs(){if(tsLoaded)return;tsLoaded=true;var s=d.createElement('script');s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';s.async=true;s.defer=true;s.onload=function(){try{tsId=turnstile.render('#rx-ts',{sitekey:TSK,language:'pt-br',theme:'light',appearance:'interaction-only'})}catch(x){}};d.head.appendChild(s)}
+form.addEventListener('focusin',loadTs,{once:true});form.addEventListener('pointerenter',loadTs,{once:true});form.addEventListener('touchstart',loadTs,{once:true,passive:true});
+function showError(msg){ok.hidden=true;err.hidden=false;err.querySelector('span').textContent=msg}
+function q(n){var el=form.querySelector('[name="'+n+'"]');return el?String(el.value||'').trim():''}
 form.addEventListener('submit',function(ev){
-ev.preventDefault();
-okEl.hidden=true;erEl.hidden=true;
+ev.preventDefault();ok.hidden=true;err.hidden=true;
 if(!form.checkValidity()){form.reportValidity();return}
-if(w.grecaptcha&&w.grecaptcha.getResponse&&!w.grecaptcha.getResponse()){erEl.querySelector('span').textContent='Confirme que você não é um robô para enviar.';erEl.hidden=false;return}
+if(q('_honey'))return;
+var tkEl=form.querySelector('[name="cf-turnstile-response"]'),tk=tkEl?tkEl.value:'';
+if(!tk){loadTs();showError('Aguarde a verificação de segurança (alguns segundos) e envie novamente.');return}
 var btn=form.querySelector('button[type=submit]'),txt=btn.textContent;btn.disabled=true;btn.textContent='Enviando...';
-var fd=new FormData(form);
-fetch('https://formsubmit.co/ajax/anadavillamarketing@gmail.com',{method:'POST',body:fd,headers:{'Accept':'application/json'}})
-.then(function(r){if(!r.ok)throw new Error('http');return r.json()})
-.then(function(){okEl.hidden=false;form.reset();if(w.grecaptcha&&w.grecaptcha.reset)w.grecaptcha.reset();w.dataLayer.push({event:'generate_lead',pagina:location.pathname})})
-.catch(function(){erEl.querySelector('span').textContent='Ocorreu um problema ao enviar o formulário. Tente novamente.';erEl.hidden=false})
+var ctx={pageUri:location.href,pageName:d.title},m=d.cookie.match(/(?:^|; )hubspotutk=([^;]+)/);if(m)ctx.hutk=m[1];
+var body={token:tk,fields:[{name:'firstname',value:'Assinante do blog'},{name:'email',value:q('email').toLowerCase()},{name:'message',value:'Inscrição na newsletter do blog - página: '+location.pathname},{name:'pagina_de_origem_do_lead',value:location.pathname}],context:ctx};
+fetch(HS,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+.then(function(r){if(!r.ok)throw new Error('HTTP '+r.status)})
+.then(function(){ok.hidden=false;form.reset();try{if(w.turnstile)turnstile.reset(tsId)}catch(x){}w.dataLayer.push({event:'generate_lead',pagina:location.pathname})})
+.catch(function(){try{if(w.turnstile)turnstile.reset(tsId)}catch(x){}showError('Ocorreu um problema ao enviar. Tente novamente em instantes.')})
 .finally(function(){btn.disabled=false;btn.textContent=txt});
 });
 }
