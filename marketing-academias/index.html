@@ -1153,7 +1153,8 @@
         lines.push((lb?lb.textContent.trim():el.name)+': '+v);
       });
       var d=q('phone').replace(/\D/g,'');if(d.length<=11)d='55'+d;
-      var fl=[{name:'firstname',value:nm[0]||''},{name:'lastname',value:nm.slice(1).join(' ')},{name:'email',value:q('email').toLowerCase()},{name:'phone',value:'+'+d},{name:'message',value:lines.join('\n')}];
+      var fl=[{name:'firstname',value:nm[0]||''},{name:'lastname',value:nm.slice(1).join(' ')},{name:'email',value:q('email').toLowerCase()},{name:'phone',value:'+'+d},{name:'message',value:lines.join('\n')},{name:'pagina_de_origem_do_lead',value:location.pathname}];
+      [['segmento','segmento_do_lead'],['faturamento','faturamento_mensal'],['verba_midia','verba_mensal_de_anuncios']].forEach(function(p){var v=q(p[0]);if(v)fl.push({name:p[1],value:v})});
       var ctx={pageUri:location.href,pageName:document.title},m=document.cookie.match(/(?:^|; )hubspotutk=([^;]+)/);if(m)ctx.hutk=m[1];
       return {token:tk,fields:fl,context:ctx};
     }
