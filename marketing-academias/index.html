@@ -31,14 +31,12 @@
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/poppins-700.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/roboto-var.woff2" crossorigin>
-  <link rel="preload" as="image" href="/assets/img/nichos/academias/academia-esteira-560.webp" imagesrcset="/assets/img/nichos/academias/academia-esteira-560.webp 560w, /assets/img/nichos/academias/academia-esteira-900.webp 900w" imagesizes="(max-width: 900px) 100vw, 460px" fetchpriority="high">
+  <link rel="preload" as="image" href="/assets/img/nichos/academias/academia-esteira-560.webp" imagesrcset="/assets/img/nichos/academias/academia-esteira-560.webp 560w, /assets/img/nichos/academias/academia-esteira-900.webp 900w" imagesizes="(max-width: 508px) calc(100vw - 48px), 460px" fetchpriority="high">
 
   <!-- Google Tag Manager -->
-  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-  })(window,document,'script','dataLayer','GTM-5ZWPN7QN');</script>
+  <script>window.dataLayer=window.dataLayer||[];(function(w,d){var ok;function go(){if(ok)return;ok=1;w.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});var j=d.createElement('script');j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id=GTM-5ZWPN7QN';d.head.appendChild(j)}
+  ['pointerdown','touchstart','keydown','scroll'].forEach(function(e){w.addEventListener(e,go,{once:true,passive:true})});
+  w.addEventListener('load',function(){setTimeout(go,300)})})(window,document);</script>
   <!-- End Google Tag Manager -->
 
   <!-- Dados estruturados: página, serviço, trilha de navegação e FAQ -->
@@ -46,6 +44,19 @@
 {
   "@context": "https://schema.org",
   "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://triscelemarketing.com.br/#organizacao",
+      "name": "Tríscele Comunicação",
+      "alternateName": "Tríscele Marketing",
+      "url": "https://triscelemarketing.com.br/",
+      "logo": "https://triscelemarketing.com.br/assets/logo.png",
+      "telephone": "+55 62 99414-1488",
+      "address": {"@type": "PostalAddress", "addressLocality": "Goiânia", "addressRegion": "GO", "addressCountry": "BR"},
+      "areaServed": {"@type": "Country", "name": "Brasil"},
+      "founder": {"@type": "Person", "name": "Ana D'avilla", "jobTitle": "Gestora de marketing", "sameAs": ["https://www.linkedin.com/in/ana-davilla/"]},
+      "sameAs": ["https://www.behance.net/triscelemkt"]
+    },
     {
       "@type": "WebPage",
       "@id": "https://triscelemarketing.com.br/marketing-academias/#webpage",
@@ -62,7 +73,7 @@
       "breadcrumb": {
         "@id": "https://triscelemarketing.com.br/marketing-academias/#breadcrumb"
       },
-      "dateModified": "2026-09-29"
+      "dateModified": "2027-01-01"
     },
     {
       "@type": "Service",
@@ -114,10 +125,26 @@
       "mainEntity": [
         {
           "@type": "Question",
+          "name": "O que faz uma agência de marketing para academias?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Uma agência de marketing para academias atrai pessoas que moram ou trabalham perto da unidade e ajuda a recepção a transformar esse interesse em aula experimental e matrícula. A Tríscele faz isso com tráfego pago, Google Meu Negócio, landing pages e atendimento com IA no WhatsApp, e também apoia endomarketing, growth e outbound."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Como calcular o custo por matrícula?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Divida a verba de anúncios do período pelo número de matrículas que vieram dos anúncios. Para o número ser confiável, a recepção precisa registrar de onde veio cada aluno. Em redes, o ideal é calcular por unidade."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "Quanto uma academia deve investir em anúncios?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Trabalhamos com academias a partir de R$ 1.000 por mês em mídia, valor pago diretamente às plataformas de anúncio e separado da gestão. Abaixo disso, o volume de contatos costuma ser pequeno demais para otimizar as campanhas. A partir daí, a verba cresce conforme o custo por matrícula se mostra saudável, e o valor ideal para a sua região é definido na conversa inicial."
+            "text": "Depende da região, da concorrência, do número de unidades e da meta de matrículas. A verba de mídia é paga diretamente às plataformas de anúncio e é separada da gestão. Ela cresce conforme o custo por matrícula se mostra saudável, e o valor ideal para a sua região é definido na conversa inicial."
           }
         },
         {
@@ -220,8 +247,8 @@
     /* botões */
     .btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-display);font-weight:600;font-size:16px;padding:14px 24px;border-radius:999px;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background .2s,color .2s,border-color .2s,transform .2s}
     .btn svg{width:20px;height:20px;flex:none}
-    .btn-primary{background:var(--teal);color:#fff}
-    .btn-primary:hover{background:#0B8CA3}
+    .btn-primary{background:var(--teal);color:#06242B}
+    .btn-primary:hover{background:#2BB8D2;color:#06242B}
     .btn-ghost{border-color:rgba(255,255,255,.45);color:#fff}
     .btn-ghost:hover{border-color:#fff;background:rgba(255,255,255,.08)}
 
@@ -689,6 +716,73 @@
     @media (max-width:640px){.logo-strip ul{gap:40px}.logo-strip img{height:28px}.logo-strip img[src*="fitone"]{height:22px}.logo-strip img[src*="concept"]{height:38px}.logo-strip img[src*="feedback"]{height:36px}}
     @media (prefers-reduced-motion:reduce){.logo-strip ul{animation:none}.logo-strip .ls-view{overflow-x:auto}}
   </style>
+<style>
+/* ===== v2: contraste, navegação e carregamento ===== */
+.btn-primary{color:#06242B}
+.btn-primary:hover{background:#2BB8D2;color:#06242B}
+.nav a[aria-current=true]{color:#fff}
+.nav a[aria-current=true]::after{transform:scaleX(1)}
+
+.founder{margin-top:24px;background:var(--paper)}
+.feature-media,.cta-band .bg,.contact .bg,.testimonials .bg{background-color:#1B2428}
+.form-card .btn:disabled{opacity:.75;cursor:progress}
+.form-card .btn:disabled::before{content:"";width:18px;height:18px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:gira .7s linear infinite}
+@keyframes gira{to{transform:rotate(1turn)}}
+@media (prefers-reduced-motion:no-preference){
+  /* topo: título e foto só se movem, nunca ficam invisíveis, para não atrasar o LCP */
+  .n-hero h1 .main{animation:sobe .7s cubic-bezier(.2,.7,.2,1) both}
+  .n-hero .hero-photo img{animation:assenta .9s cubic-bezier(.2,.7,.2,1) both}
+  .n-hero .hero-actions{animation:sobe .7s .08s cubic-bezier(.2,.7,.2,1) both}
+  .hero-photo::after{animation:moldura .8s .35s ease-out both}
+  @keyframes sobe{from{transform:translateY(22px)}}
+  @keyframes assenta{from{transform:scale(.96)}}
+  @keyframes moldura{from{opacity:0;transform:translate(-14px,-14px)}}
+  /* imagens: brilho enquanto baixam, depois surgem */
+  .js .carrega{background:linear-gradient(100deg,#DCE3E4 35%,#EEF3F3 50%,#DCE3E4 65%) 0 0/300% 100%;animation:brilho 1.3s linear infinite}
+  .js .carrega img{opacity:0}
+  .js .feature-media img{transition:opacity .5s ease,transform .6s ease}
+  @keyframes brilho{from{background-position:100% 0}to{background-position:0 0}}
+  /* rótulo desenha a linha junto com o título */
+  .js .section-head.reveal .label::before{transform:scaleX(0);transform-origin:0 50%}
+  .js .section-head.is-visible .label::before{transform:none;transition:transform .7s .15s ease}
+  /* leitura: barra fina no cabeçalho, sem JavaScript */
+  @supports (animation-timeline:scroll()){
+    .header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--teal);transform:scaleX(0);transform-origin:0 50%;animation:leitura linear both;animation-timeline:scroll(root)}
+    @keyframes leitura{to{transform:scaleX(1)}}
+  }
+}
+@media (prefers-reduced-motion:reduce){.form-card .btn:disabled::before,.wa-float::before{animation:none}}
+.breadcrumb li{padding-block:4px}
+.breadcrumb a{padding-block:0}
+/* celular: página mais curta, cartões de arrastar */
+@media (max-width:680px){
+  .section{padding-block:52px}
+  .section-head{margin-bottom:26px}
+  .n-hero .wrap{padding-top:100px;padding-bottom:44px}
+  .hero-actions{margin-top:26px}
+  .hero-photo img{aspect-ratio:4/3}
+  .features,.quotes{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-24px;padding:4px 24px 16px;scroll-padding-inline:24px;scrollbar-width:thin}
+  .feature,.quote{flex:0 0 84%;scroll-snap-align:start}
+  .pain{padding:18px;gap:14px}
+  .vsv{margin-top:48px}
+  .vsv .vhead{margin-bottom:22px}
+  .vsv .ph{display:none}
+  .vsv .row{padding:16px 18px;gap:14px}
+  .why-list{gap:12px}
+  .why-item{padding:18px;grid-template-columns:44px 1fr;gap:4px 14px}
+  .why-item .ico{width:44px;height:44px;border-radius:12px;grid-row:span 2;margin:0}
+  .why-item .ico svg{width:22px;height:22px}
+  .why-item h3{font-size:18px}
+  .founder{margin-top:12px}
+}
+.medir table{width:100%;border-collapse:collapse;background:var(--white);border:1px solid var(--line)}
+.medir th,.medir td{text-align:left;padding:18px 20px;border-bottom:1px solid var(--line);vertical-align:top}
+.medir thead th{background:var(--ink);color:#fff;font-size:15px}
+.medir tbody th{font-family:var(--f-display);font-weight:600;color:var(--teal-deep);white-space:nowrap}
+.medir-nota{margin-top:20px;max-width:none}
+@media (max-width:680px){.medir thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.medir table,.medir tbody,.medir tr,.medir tbody th,.medir td{display:block}.medir tbody th{padding:16px 18px 4px;border:0;font-size:18px}.medir td{padding:4px 18px;border:0}.medir td::before{content:attr(data-t);display:block;font-size:13px;font-weight:600;color:var(--muted)}.medir tr{padding-bottom:14px;border-bottom:1px solid var(--line)}}
+@media (min-width:981px){.js .header .btn-cta{opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}.js .header.cta-on .btn-cta{opacity:1;visibility:visible}}
+</style>
 </head>
 
 <body>
@@ -710,10 +804,10 @@
           <li><a href="#como-funciona">Como funciona</a></li>
           <li><a href="#depoimentos">Depoimentos</a></li>
           <li><a href="#faq">Dúvidas</a></li>
-          <li><a href="/">A Tríscele</a></li>
+          <li><a href="#contato">Contato</a></li>
         </ul>
       </nav>
-      <a class="btn btn-primary btn-cta js-wa" href="https://wa.me/5562994141488?text=Ol%C3%A1%21%20Vim%20da%20p%C3%A1gina%20de%20academias%20e%20quero%20mais%20matr%C3%ADculas%20para%20minha%20academia." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 2.4.9 2.9.8 3.4.7.5-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15l-1.4 5 5.1-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg> Falar no WhatsApp</a>
+      <a class="btn btn-primary btn-cta js-wa" href="https://wa.me/5562994141488?text=Ol%C3%A1%21%20Vim%20da%20p%C3%A1gina%20de%20academias%20e%20quero%20mais%20matr%C3%ADculas%20para%20minha%20academia." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 2.4.9 2.9.8 3.4.7.5-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15l-1.4 5 5.1-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg> Fale com um especialista</a>
     </div>
   </header>
 
@@ -736,13 +830,12 @@
           </h1>
           <p class="hero-lead">Anúncios para quem mora perto da sua unidade, atendimento imediato no WhatsApp e acompanhamento de cada lead até a matrícula.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary js-wa" href="https://wa.me/5562994141488?text=Ol%C3%A1%21%20Vim%20da%20p%C3%A1gina%20de%20academias%20e%20quero%20mais%20matr%C3%ADculas%20para%20minha%20academia." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 2.4.9 2.9.8 3.4.7.5-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15l-1.4 5 5.1-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg> Quero mais matrículas</a>
-            <a class="btn btn-ghost" href="#contato">Falar com um especialista</a>
+            <a class="btn btn-primary js-wa" href="https://wa.me/5562994141488?text=Ol%C3%A1%21%20Vim%20da%20p%C3%A1gina%20de%20academias%20e%20quero%20mais%20matr%C3%ADculas%20para%20minha%20academia." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 2.4.9 2.9.8 3.4.7.5-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15l-1.4 5 5.1-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg> Fale com um especialista</a>
           </div>
         </div>
         
         <div class="hero-photo">
-          <img src="/assets/img/nichos/academias/academia-esteira-560.webp" srcset="/assets/img/nichos/academias/academia-esteira-560.webp 560w, /assets/img/nichos/academias/academia-esteira-900.webp 900w" sizes="(max-width: 900px) 100vw, 460px" alt="Aluno correndo na esteira acompanhado por uma personal trainer na academia" width="900" height="1125" fetchpriority="high">
+          <img src="/assets/img/nichos/academias/academia-esteira-560.webp" srcset="/assets/img/nichos/academias/academia-esteira-560.webp 560w, /assets/img/nichos/academias/academia-esteira-900.webp 900w" sizes="(max-width: 508px) calc(100vw - 48px), 460px" alt="Aluno correndo na esteira acompanhado por uma personal trainer na academia" width="900" height="1125" fetchpriority="high">
           <div class="chip" aria-hidden="true"><span class="ico"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 2.4.9 2.9.8 3.4.7.5-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15l-1.4 5 5.1-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg></span><div><strong>Aula experimental agendada</strong><span>via WhatsApp · agora</span></div></div>
         </div>
         
@@ -755,12 +848,12 @@
 
     <section class="section" id="resumo" aria-labelledby="titulo-resumo" style="padding-block:clamp(56px,7vw,88px)">
       <div class="wrap">
-        <div class="section-head" style="margin-bottom:18px">
+        <div class="section-head reveal" style="margin-bottom:18px">
           <span class="label">Em resumo</span>
           <h2 id="titulo-resumo">Marketing para academias, em poucas palavras</h2>
         </div>
         <div style="max-width:780px;display:grid;gap:14px;color:var(--muted);font-size:18px">
-          <p>A Tríscele cuida do marketing digital de academias, estúdios de treino funcional, pilates, crossfit e redes de academias. O objetivo é um só: transformar anúncios em aulas experimentais e aulas experimentais em matrículas.</p>
+          <p>A Tríscele é uma agência de marketing que atende academias, estúdios de treino funcional, pilates, crossfit e redes de academias. Damos apoio em toda a comunicação: marketing digital, endomarketing, growth e outbound. O objetivo é um só: transformar anúncios em aulas experimentais e aulas experimentais em matrículas.</p>
           <p>Combinamos tráfego pago (Google Ads, Meta Ads e TikTok Ads), Google Meu Negócio, landing pages e atendimento automatizado no WhatsApp com Inteligência Artificial. Atendemos academias independentes e redes com várias unidades em todo o Brasil.</p>
           
         </div>
@@ -770,7 +863,7 @@
     <!-- ===================== 4. DORES ===================== -->
     <section class="section pains-sec" id="desafios" aria-labelledby="titulo-desafios">
       <div class="wrap">
-        <div class="section-head">
+        <div class="section-head reveal">
           <span class="label">Desafios do segmento</span>
           <h2 id="titulo-desafios">Sua academia passa por isso?</h2>
         </div>
@@ -788,11 +881,11 @@
     <!-- ===================== 5. SOLUÇÕES (com imagens) ===================== -->
     <section class="section" id="solucoes" aria-labelledby="titulo-solucoes">
       <div class="wrap">
-        <div class="section-head">
+        <div class="section-head reveal">
           <span class="label">O que fazemos</span>
           <h2 id="titulo-solucoes">Como transformamos anúncios em matrículas</h2>
         </div>
-        <div class="features">
+        <div class="features" tabindex="0" role="region" aria-label="Soluções para academias">
           <article class="feature reveal">
             <div class="feature-media"><img src="/assets/img/marketing/equipe-redes-sociais-640.webp" srcset="/assets/img/marketing/equipe-redes-sociais-640.webp 640w, /assets/img/marketing/equipe-redes-sociais-1000.webp 1000w" sizes="(max-width: 860px) 100vw, 560px" alt="Profissionais de marketing analisando resultados de redes sociais no celular" width="1000" height="750" loading="lazy" decoding="async"></div>
             <div>
@@ -831,7 +924,7 @@
     <!-- ===================== 6. COMO FUNCIONA ===================== -->
     <section class="section method" id="como-funciona" aria-labelledby="titulo-como">
       <div class="wrap" style="display:block">
-        <div class="section-head">
+        <div class="section-head reveal">
           <span class="label">Como funciona</span>
           <h2 id="titulo-como">Da primeira conversa à matrícula em 4 passos</h2>
         </div>
@@ -846,6 +939,29 @@
     </section>
 
     <!-- ===================== 7. FAIXA DE CTA ===================== -->
+    <!-- ===================== O QUE MEDIR ===================== -->
+    <section class="section" id="o-que-medir" aria-labelledby="titulo-medir">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="label">Do anúncio à matrícula</span>
+          <h2 id="titulo-medir">Onde a sua academia pode estar perdendo matrículas</h2>
+          <p style="color:var(--muted)">Muito contato e pouca matrícula nem sempre é problema do anúncio. Veja o que acompanhar em cada etapa.</p>
+        </div>
+        <div class="medir reveal">
+          <table>
+            <thead><tr><th scope="col">Etapa</th><th scope="col">O que medir</th><th scope="col">O que revisar se travar</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Anúncio</th><td data-t="O que medir">Custo por contato e distância até a unidade</td><td data-t="O que revisar se travar">Público, raio da campanha e oferta</td></tr>
+              <tr><th scope="row">Atendimento</th><td data-t="O que medir">Tempo até a primeira resposta e aulas agendadas</td><td data-t="O que revisar se travar">Horário de cobertura, roteiro da recepção e follow-up</td></tr>
+              <tr><th scope="row">Aula experimental</th><td data-t="O que medir">Quantos agendados compareceram</td><td data-t="O que revisar se travar">Lembrete no WhatsApp e recepção na chegada</td></tr>
+              <tr><th scope="row">Matrícula</th><td data-t="O que medir">Custo por matrícula, por unidade</td><td data-t="O que revisar se travar">Abordagem após a aula, planos e objeções</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="medir-nota"><strong>Custo por matrícula</strong> = verba de anúncios do período ÷ matrículas que vieram dos anúncios.</p>
+      </div>
+    </section>
+
     <section class="cta-band" aria-labelledby="titulo-cta">
       <div class="bg"><img src="/assets/img/nichos/academias/academia-cta-1000.webp" srcset="/assets/img/nichos/academias/academia-cta-1000.webp 1000w, /assets/img/nichos/academias/academia-cta-1600.webp 1600w" sizes="100vw" alt="" width="1600" height="913" loading="lazy" decoding="async"></div>
       <div class="wrap">
@@ -854,9 +970,8 @@
         <p>Conte como está sua academia hoje. A gente mostra onde estão as matrículas que você está perdendo.</p>
         <div class="cta-actions">
           <a class="btn btn-primary js-wa" href="https://wa.me/5562994141488?text=Ol%C3%A1%21%20Vim%20da%20p%C3%A1gina%20de%20academias%20e%20quero%20mais%20matr%C3%ADculas%20para%20minha%20academia." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 2.4.9 2.9.8 3.4.7.5-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15l-1.4 5 5.1-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg> Falar no WhatsApp</a>
-          <a class="btn btn-ghost" href="#como-funciona">Ver como funciona</a>
+          <a class="btn btn-ghost" href="#contato">Falar com um especialista</a>
         </div>
-        <p class="invest-line">Investimento em mídia a partir de <strong>R$ 1.000/mês</strong>.</p>
       </div>
     </section>
 
@@ -864,7 +979,7 @@
     <section class="section why" id="por-que" aria-labelledby="titulo-porque">
       <div class="wrap">
         <div class="why-top">
-          <div class="section-head">
+          <div class="section-head reveal">
             <span class="label">Por que a Tríscele</span>
             <h2 id="titulo-porque">Experiência real no mercado fitness</h2>
             <p style="color:var(--muted)">A Ana D&#x27;avilla, fundadora da Tríscele, trabalha com marketing para academias desde 2015, incluindo a Holus, primeira agência especializada no nicho fitness do Brasil, e campanhas para redes de academia.</p>
@@ -877,6 +992,7 @@
           <div class="why-item reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div><h3>Pronto para redes</h3><p>Contas, verbas e metas separadas por unidade, com visão da rede inteira.</p></div>
           <div class="why-item reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 8V4M9 13h.01M15 13h.01M9 16.5h6"/><circle cx="12" cy="3.5" r="1"/></svg></div><h3>Tecnologia a favor da recepção</h3><p>IA e automação para sua equipe falar só com quem quer fechar.</p></div>
         </div>
+        <div class="founder reveal"><h3>Quem lidera: Ana D'avilla</h3><p>Fundadora da Tríscele, gestora de marketing e especialista em IA &amp; Machine Learning. Trabalha com marketing para academias desde 2015. Certificações: Google Ads Search, Google Display &amp; Video 360, HubSpot Inbound Marketing e RD Station PEACE Gestão de Vendas.</p></div>
       </div>
     </section>
 
@@ -886,11 +1002,11 @@
     <section class="section testimonials dark" id="depoimentos" aria-labelledby="titulo-depoimentos">
       <div class="bg"><img src="/assets/img/depoimentos-bg-1000.webp" alt="" width="1000" height="667" loading="lazy" decoding="async"></div>
       <div class="wrap">
-        <div class="section-head">
+        <div class="section-head reveal">
           <span class="label">Depoimentos</span>
           <h2 id="titulo-depoimentos">Quem trabalha com a Tríscele recomenda</h2>
         </div>
-        <div class="quotes">
+        <div class="quotes" tabindex="0" role="region" aria-label="Depoimentos de clientes">
           <figure class="quote reveal">
             <blockquote><p>A Ana nos transmitiu segurança e responsabilidade desde a primeira reunião. Ela foi responsável pela mídia de 4 escolas, sendo 2 locais (Goiânia) e outras 2 de Brasília e nos trouxe resultados (o dobro no volume de leads) ainda na primeira campanha, comprovando que seu trabalho é excepcional.</p></blockquote>
             <figcaption><img src="/assets/img/depoimentos/depoimentos-1.jpg" alt="Logo Studio Que" width="100" height="100" loading="lazy" decoding="async"><cite><strong>Carlos Eduardo</strong><span>Gerente de Negócios &amp; Studio Que</span></cite></figcaption>
@@ -911,15 +1027,23 @@
     <!-- ===================== 11. FAQ ===================== -->
     <section class="section faq" id="faq" aria-labelledby="titulo-faq">
       <div class="wrap">
-        <div class="section-head">
+        <div class="section-head reveal">
           <span class="label">Dúvidas frequentes</span>
           <h2 id="titulo-faq">Perguntas sobre marketing para academias</h2>
           <p>Ficou alguma dúvida? <a href="https://wa.me/5562994141488?text=Ol%C3%A1%21%20Vim%20da%20p%C3%A1gina%20de%20academias%20e%20quero%20mais%20matr%C3%ADculas%20para%20minha%20academia." class="js-wa" target="_blank" rel="noopener" style="color:var(--teal-deep);font-weight:500">Pergunte no WhatsApp</a>.</p>
         </div>
         <div class="faq-list">
+          <details>
+            <summary>O que faz uma agência de marketing para academias?</summary>
+            <p>Uma agência de marketing para academias atrai pessoas que moram ou trabalham perto da unidade e ajuda a recepção a transformar esse interesse em aula experimental e matrícula. A Tríscele faz isso com tráfego pago, Google Meu Negócio, landing pages e atendimento com IA no WhatsApp, e também apoia endomarketing, growth e outbound.</p>
+          </details>
+          <details>
+            <summary>Como calcular o custo por matrícula?</summary>
+            <p>Divida a verba de anúncios do período pelo número de matrículas que vieram dos anúncios. Para o número ser confiável, a recepção precisa registrar de onde veio cada aluno. Em redes, o ideal é calcular por unidade.</p>
+          </details>
           <details open>
             <summary>Quanto uma academia deve investir em anúncios?</summary>
-            <p>Trabalhamos com academias a partir de R$ 1.000 por mês em mídia, valor pago diretamente às plataformas de anúncio e separado da gestão. Abaixo disso, o volume de contatos costuma ser pequeno demais para otimizar as campanhas. A partir daí, a verba cresce conforme o custo por matrícula se mostra saudável, e o valor ideal para a sua região é definido na conversa inicial.</p>
+            <p>Depende da região, da concorrência, do número de unidades e da meta de matrículas. A verba de mídia é paga diretamente às plataformas de anúncio e é separada da gestão. Ela cresce conforme o custo por matrícula se mostra saudável, e o valor ideal para a sua região é definido na conversa inicial.</p>
           </details>
           <details>
             <summary>Google ou Instagram: o que funciona melhor?</summary>
@@ -955,7 +1079,7 @@
       <div class="bg"><img src="/assets/img/cta-bg-1000.webp" alt="" width="1000" height="494" loading="lazy" decoding="async"></div>
       <div class="wrap">
         <div>
-          <div class="section-head">
+          <div class="section-head reveal">
             <span class="label">Contato</span>
             <h2 id="titulo-contato">Fale com nosso time especialista</h2>
             <p>Leva menos de 1 minuto. Você conta onde está e a gente mostra o caminho para mais matrículas.</p>
@@ -1037,11 +1161,12 @@
     <!-- ===================== 13. OUTROS SEGMENTOS ===================== -->
     <section class="section related" aria-labelledby="titulo-relacionados" style="padding-block:56px">
       <div class="wrap">
-        <div class="section-head" style="margin-bottom:22px">
+        <div class="section-head reveal" style="margin-bottom:22px">
           <span class="label">Outros segmentos</span>
           <h2 id="titulo-relacionados" style="font-size:26px">Também atendemos</h2>
         </div>
         <ul>
+          <li><a href="/marketing-b2b-industria/">Marketing B2B e industrial</a></li>
           <li><a href="/marketing-clinicas/">Marketing para clínicas</a></li>
           <li><a href="/marketing-ecommerce/">Marketing para e-commerce</a></li>
           <li><a href="/marketing-negocios-locais/">Marketing para negócios locais</a></li>
@@ -1083,6 +1208,9 @@
             <li><a href="/marketing-ecommerce/">Marketing para e-commerce</a></li>
             <li><a href="/marketing-negocios-locais/">Marketing para negócios locais</a></li>
             <li><a href="/marketing-restaurantes/">Marketing para restaurantes</a></li>
+            <li><a href="/marketing-b2b-industria/">Marketing B2B e industrial</a></li>
+            <li><a href="/marketing-educacao/">Marketing para educação</a></li>
+            <li><a href="/marketing-pet/">Marketing para pet shops</a></li>
             
           </ul>
         </nav>
@@ -1107,7 +1235,7 @@
     var els=document.querySelectorAll('.reveal');
     if('IntersectionObserver' in window){
       var io=new IntersectionObserver(function(entries){ entries.forEach(function(e){ if(e.isIntersecting){ var t=e.target; t.classList.add('is-visible'); io.unobserve(t); setTimeout(function(){ t.classList.remove('reveal','is-visible'); t.style.transitionDelay=''; }, 1100); } }); },{rootMargin:'0px 0px -8% 0px'});
-      els.forEach(function(el,i){ el.style.transitionDelay=(el.classList.contains('service')?(i%3)*90:0)+'ms'; io.observe(el); });
+      els.forEach(function(el,i){ el.style.transitionDelay=Math.min(3,[].indexOf.call(el.parentNode.children,el))*80+'ms'; io.observe(el); });
     } else { els.forEach(function(el){ el.classList.add('is-visible'); }); }
     var header=document.getElementById('header');
     var toggle=document.getElementById('menu-toggle');
@@ -1134,6 +1262,7 @@
     var form=document.getElementById('form-contato'),ok=document.getElementById('mensagem-sucesso'),err=document.getElementById('mensagem-erro');
     var HS="https://raiox-leads.anadavillamarketing.workers.dev/",TSK="0x4AAAAAAGY82RRl0b4uq8TR",tsId=null,tsLoaded=false;
     function loadTs(){if(tsLoaded)return;tsLoaded=true;var s=document.createElement('script');s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';s.async=true;s.defer=true;s.onload=function(){try{tsId=turnstile.render('#rx-ts',{sitekey:TSK,language:'pt-br',theme:'light'})}catch(x){}};document.head.appendChild(s)}
+    if('IntersectionObserver' in window){var tio=new IntersectionObserver(function(e){if(e[0].isIntersecting){tio.disconnect();loadTs()}},{rootMargin:'300px 0px'});tio.observe(form)}
     form.addEventListener('focusin',loadTs,{once:true});form.addEventListener('pointerenter',loadTs,{once:true});form.addEventListener('touchstart',loadTs,{once:true,passive:true});
     function showError(msg){ ok.hidden=true; err.hidden=false; err.querySelector('span').textContent=msg; }
     function q(n){var el=form.querySelector('[name="'+n+'"]');return el?String(el.value||'').trim():'';}
@@ -1176,5 +1305,28 @@
   })();
   
   </script>
-<script>(function(){document.querySelectorAll('.vsv').forEach(function(w){var b=w.querySelectorAll('[role=tab]'),p=w.querySelectorAll('[role=tabpanel]');function sel(i){b.forEach(function(x,j){x.setAttribute('aria-selected',j===i);x.tabIndex=j===i?0:-1});p.forEach(function(x,j){x.hidden=j!==i})}b.forEach(function(x,i){x.addEventListener('click',function(){sel(i)});x.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){sel((i+1)%b.length);b[(i+1)%b.length].focus()}if(e.key==='ArrowLeft'){sel((i+b.length-1)%b.length);b[(i+b.length-1)%b.length].focus()}})});sel(0)})})();</script></body>
+<script>(function(){document.querySelectorAll('.vsv').forEach(function(w){var b=w.querySelectorAll('[role=tab]'),p=w.querySelectorAll('[role=tabpanel]');function sel(i){b.forEach(function(x,j){x.setAttribute('aria-selected',j===i);x.tabIndex=j===i?0:-1});p.forEach(function(x,j){x.hidden=j!==i})}b.forEach(function(x,i){x.addEventListener('click',function(){sel(i)});x.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){sel((i+1)%b.length);b[(i+1)%b.length].focus()}if(e.key==='ArrowLeft'){sel((i+b.length-1)%b.length);b[(i+b.length-1)%b.length].focus()}})});sel(0)})})();</script><script>
+(function(){
+  var $=function(s){return document.querySelector(s)},form=$('#form-contato'),tel=$('#telefone'),nome=$('#nome');
+  // menu marca a seção em leitura
+  var links={};document.querySelectorAll('#menu a[href^="#"]').forEach(function(a){links[a.hash.slice(1)]=a});
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){var a=links[e.target.id];if(e.isIntersecting)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})},{rootMargin:'-45% 0px -54% 0px'});
+    Object.keys(links).forEach(function(id){var s=document.getElementById(id);if(s)io.observe(s)});
+  }
+  // imagens: brilho até terminar de baixar
+  document.querySelectorAll('.feature-media img').forEach(function(i){if(i.complete)return;var b=i.parentNode;b.classList.add('carrega');function fim(){b.classList.remove('carrega')}i.addEventListener('load',fim,{once:true});i.addEventListener('error',fim,{once:true})});
+  // botão do anúncio leva ao formulário já com o cursor no primeiro campo (computador)
+  if(matchMedia('(pointer:fine)').matches)document.querySelectorAll('a[href="#contato"]').forEach(function(a){a.addEventListener('click',function(){setTimeout(function(){if(!nome.value)nome.focus({preventScroll:true})},900)})});
+  // telefone: formata e confere o DDD
+  function confere(){var n=tel.value.replace(/\D/g,'').length;tel.setCustomValidity(n&&n<10?'Informe o WhatsApp com DDD.':'')}
+  tel.addEventListener('input',function(e){
+    confere();if(e.inputType&&e.inputType.indexOf('delete')===0||tel.selectionStart<tel.value.length)return;
+    var d=tel.value.replace(/\D/g,'');if(d.length>11&&d.indexOf('55')===0)d=d.slice(2);if(d.length>11)return;
+    var m=d.length>10?7:6;tel.value=d.length<3?d:'('+d.slice(0,2)+') '+(d.length>m?d.slice(2,m)+'-'+d.slice(m):d.slice(2));confere();
+  });
+})();
+</script>
+<script>(function(){var h=document.getElementById('header'),b=document.querySelector('.hero-actions');if(!('IntersectionObserver' in window)){h.classList.add('cta-on');return}new IntersectionObserver(function(e){h.classList.toggle('cta-on',!e[e.length-1].isIntersecting)},{rootMargin:'-76px 0px 0px 0px'}).observe(b)})();</script>
+</body>
 </html>
